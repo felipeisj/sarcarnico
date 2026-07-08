@@ -2,9 +2,20 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { supabase, isSupabaseMocked } from '@/lib/supabase';
 import { Lock, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+
+function translateAuthError(message?: string): string {
+  switch (message) {
+    case 'Invalid login credentials':
+      return 'Correo o contraseña incorrectos.';
+    case 'Email not confirmed':
+      return 'Este correo aún no está confirmado. Revisa la bandeja de entrada o confírmalo desde el panel de Supabase.';
+    default:
+      return message || 'Error de autenticación.';
+  }
+}
 
 export default function Login() {
   const router = useRouter();
@@ -42,7 +53,7 @@ export default function Login() {
       router.push('/admin01');
       router.refresh();
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Error de autenticación');
+      setErrorMsg(translateAuthError(err?.message));
     } finally {
       setLoading(false);
     }
@@ -146,19 +157,21 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Local Testing credentials helper */}
-          <div className="mt-8 pt-6 border-t border-white/5 text-center">
-            <div className="inline-block p-4 bg-brand/5 border border-brand/10 rounded-xl text-left max-w-sm">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-brand block mb-1">Acceso de Prueba Local:</span>
-              <p className="text-[11px] text-neutral-400 leading-relaxed">
-                Si no tienes credenciales de Supabase configuradas, utiliza:
-                <br />
-                📧 <strong className="text-white">admin@sarcarnico.cl</strong>
-                <br />
-                🔑 <strong className="text-white">admin123</strong>
-              </p>
+          {/* Local Testing credentials helper — only relevant when Supabase isn't configured */}
+          {isSupabaseMocked && (
+            <div className="mt-8 pt-6 border-t border-white/5 text-center">
+              <div className="inline-block p-4 bg-brand/5 border border-brand/10 rounded-xl text-left max-w-sm">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand block mb-1">Acceso de Prueba Local:</span>
+                <p className="text-[11px] text-neutral-400 leading-relaxed">
+                  No se detectaron credenciales de Supabase en `.env.local`, así que estás en modo simulado. Utiliza:
+                  <br />
+                  📧 <strong className="text-white">admin@sarcarnico.cl</strong>
+                  <br />
+                  🔑 <strong className="text-white">admin123</strong>
+                </p>
+              </div>
             </div>
-          </div>
+          )}
 
         </div>
       </div>
