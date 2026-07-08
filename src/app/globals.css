@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #121013; /* Near-black, warm charcoal */
+  --foreground: #f6f3f1; /* Warm off-white */
+
+  --card-bg: rgba(24, 20, 21, 0.7);
+  --card-border: rgba(255, 255, 255, 0.06);
+
+  --accent: #D8342A; /* Sarcárnico Red (from logo brushstroke) */
+  --accent-rgb: 216, 52, 42;
+  --accent-hover: #F2513F; /* Brighter red on hover */
+
+  --ember: #E0A22E; /* Warm amber, secondary accent for offers/urgency */
+  --ember-hover: #F0B94D;
+}
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Poppins', sans-serif;
+
+  --color-brand: var(--accent);
+  --color-brand-hover: var(--accent-hover);
+  --color-ember: var(--ember);
+  --color-ember-hover: var(--ember-hover);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism surfaces */
+.glass {
+  background: rgba(20, 17, 18, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(28, 22, 23, 0.7) 0%, rgba(16, 13, 14, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(216, 52, 42, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121013;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2426;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.25);
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes pulseUrgent {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.animate-pulse-urgent {
+  animation: pulseUrgent 1.8s ease-in-out infinite;
+}
