@@ -345,7 +345,7 @@ export default function AdminDashboard() {
                       <th className="py-4.5 px-4 text-center">Stock</th>
                       <th className="py-4.5 px-4 text-center">Últimas Unidades</th>
                       <th className="py-4.5 px-4 text-center">Destacado</th>
-                      <th className="py-4.5 px-4 text-right">Acciones</th>
+                      <th className="py-4.5 px-4 text-right sticky right-0 bg-neutral-950 border-l border-white/5 z-10">Acciones</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/5 text-sm">
@@ -483,8 +483,8 @@ export default function AdminDashboard() {
                             </button>
                           </td>
 
-                          {/* Action triggers - always visible */}
-                          <td className="py-4 px-4 text-right min-w-28">
+                          {/* Action triggers - always visible, pinned to the right so they're never scrolled out of view */}
+                          <td className="py-4 px-4 text-right min-w-28 sticky right-0 bg-[#171314] group-hover:bg-[#1a1519] border-l border-white/5 z-10 transition-colors">
                             <div className="flex items-center justify-end space-x-2">
                               <button
                                 onClick={() => handleOpenEditForm(prod)}
