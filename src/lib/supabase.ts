@@ -12,7 +12,13 @@ if (!isConfigured && process.env.NODE_ENV === 'development') {
 }
 
 // Actual Supabase client
-const realSupabase = isConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;
+const realSupabase = isConfigured
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      realtime: {
+        transport: typeof window === 'undefined' ? require('ws') : undefined,
+      }
+    })
+  : null;
 
 // In-memory data store for local mockup fallback (allows mimicking inserts/updates/deletes locally!)
 let localProducts: Product[] = [...mockProducts];
