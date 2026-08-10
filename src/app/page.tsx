@@ -135,7 +135,7 @@ export default function Home() {
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Productos de calidad a precio bajo,<br className="hidden sm:block" /> mientras dure el stock
+              Precios ridículamente bajos<br className="hidden sm:block" /> mientras dure el stock
             </h1>
 
             <p className="text-neutral-400 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
